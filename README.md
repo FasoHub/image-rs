@@ -1,13 +1,17 @@
 # FasoHub Image for Laravel Rust (`fasohub-image`)
 
-> Manipulation, redimensionnement et conversion d'images pour Laravel Rust — port idiomatique de `intervention/image`.
+> Manipulation, redimensionnement, filtres, filigrane et encodage WebP/JPEG/PNG/GIF pour **Laravel Rust** — port idiomatique, `#![forbid(unsafe_code)]`, de `intervention/image`.
 
 [![Priorité](https://img.shields.io/badge/priorit%C3%A9-P1-blue)](https://github.com/FasoHub/ecosystem)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green.svg)](LICENSE)
 
-## À propos
+## Fonctionnalités
 
-`fasohub-image` fait partie de l’écosystème [FasoHub](https://github.com/FasoHub/ecosystem). Il porte les fonctionnalités de `intervention/image` vers **Laravel Rust**.
+- **Protection anti-bombes de décompression** : vérification `Limits` (`max_bytes`, `max_width`, `max_height`, `max_pixels`) avant décodage complet + limites natives du décodeur.
+- **Redimensionnement fluide** : `resize`, `scale`, `scale_down`, `cover`, `contain`.
+- **Géométrie & filtres** : `crop`, `rotate90/180/270`, `flip_horizontal`, `flip_vertical`, `grayscale`, `invert`, `brightness`, `blur`.
+- **Filigrane (`place`)** : 9 ancres + opacité Porter-Duff `source-over`.
+- **Encodage pur Rust** : `PNG`, `JPEG`, `GIF`, **`WebP`** et `to_data_uri()`.
 
 - Dépôt Go frère : [`FasoHub/image-go`](https://github.com/FasoHub/image-go)
 - Roadmap globale : [`FasoHub/ecosystem`](https://github.com/FasoHub/ecosystem)
@@ -19,11 +23,23 @@
 cargo add fasohub-image
 ```
 
-## Compatibilité
+## Exemple rapide
 
-| `fasohub-image` | Laravel Rust | Référence Laravel PHP |
-|---|---|---|
-| `0.1.x` (en préparation) | `0.4.x` | `11.x`, `12.x` (`intervention/image`) |
+```rust
+use fasohub_image::{Format, ImageManager};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mgr = ImageManager::default();
+    let mut thumb = mgr
+        .create(800, 600, [30, 90, 180, 255])?
+        .cover(256, 256)?
+        .grayscale();
+
+    let webp = thumb.encode(Format::WebP, 85)?;
+    println!("WebP bytes: {}", webp.data.len());
+    Ok(())
+}
+```
 
 ## Développement local
 
@@ -32,10 +48,6 @@ cargo fmt --all -- --check
 cargo clippy --all-targets -- -D warnings
 cargo test --all-targets
 ```
-
-## Contribuer & Sécurité
-
-Consulte [CONTRIBUTING.md](CONTRIBUTING.md) et [SECURITY.md](SECURITY.md).
 
 ## Licence
 

@@ -1,4 +1,16 @@
 //! FasoHub Laravel Rust port of `intervention/image`.
+//!
+//! Provides decompression-bomb protected image decoding, fluent resizing/cropping/geometry/
+//! filtering/watermarking transforms, and pure-Rust PNG, JPEG, GIF, and WebP encoding.
+
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
+pub mod error;
+pub mod manager;
+
+pub use error::ImageError;
+pub use manager::{EncodedImage, Format, Image, ImageManager, Limits, Position, Rgba};
 
 /// Current crate version.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
