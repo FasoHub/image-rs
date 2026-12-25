@@ -1,0 +1,15 @@
+[package]
+name = "fasohub-image"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Image manipulation, resizing, and modern format encoding ported from intervention/image for Laravel Rust."
+repository = "https://github.com/FasoHub/image-rs"
+homepage = "https://github.com/FasoHub/ecosystem"
+keywords = ["laravel", "image", "resize", "webp", "fasohub"]
+categories = ["web-programming"]
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
