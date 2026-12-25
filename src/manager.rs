@@ -250,7 +250,11 @@ impl EncodedImage {
     /// Formats the encoded bytes as a base64 data URI (`data:image/...;base64,...`).
     #[must_use]
     pub fn to_data_uri(&self) -> String {
-        format!("data:{};base64,{}", self.media_type, STANDARD.encode(&self.data))
+        format!(
+            "data:{};base64,{}",
+            self.media_type,
+            STANDARD.encode(&self.data)
+        )
     }
 }
 
